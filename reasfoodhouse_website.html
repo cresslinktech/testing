@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ReasFoodHouse - Premium Meal Prep Delivery</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #fff;
+        }
+        
+        .hero {
+            background: linear-gradient(135deg, #dc2626 0%, #fbbf24 50%, #1f2937 100%);
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .hero h1 {
+            font-size: 3.5em;
+            font-weight: bold;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .hero-subtitle {
+            font-size: 1.5em;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+        
+        .hero-stats {
+            font-size: 1.2em;
+            margin-bottom: 40px;
+            opacity: 0.8;
+        }
+        
+        .cta-button {
+            background: linear-gradient(135deg, #dc2626 0%, #fbbf24 100%);
+            color: white;
+            padding: 18px 40px;
+            font-size: 1.3em;
+            text-decoration: none;
+            border-radius: 50px;
+            display: inline-block;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 8px 20px rgba(220, 38, 38, 0.3);
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(220, 38, 38, 0.4);
+        }
+        
+        .features {
+            padding: 80px 0;
+            background: #f8f9fa;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-top: 50px;
+        }
+        
+        .feature {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .feature:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+        
+        .feature-icon {
+            font-size: 3em;
+            margin-bottom: 20px;
+        }
+        
+        .feature h3 {
+            font-size: 1.5em;
+            margin-bottom: 15px;
+            color: #4a5568;
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 3em;
+            margin-bottom: 20px;
+            color: #2d3748;
+        }
+        
+        .section-subtitle {
+            text-align: center;
+            font-size: 1.3em;
+            color: #718096;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .how-it-works {
+            padding: 80px 0;
+        }
+        
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-top: 50px;
+        }
+        
+        .step {
+            text-align: center;
+            position: relative;
+        }
+        
+        .step-number {
+            background: linear-gradient(135deg, #dc2626 0%, #fbbf24 100%);
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5em;
+            font-weight: bold;
+            margin: 0 auto 20px;
+        }
+        
+        .step h3 {
+            font-size: 1.4em;
+            margin-bottom: 15px;
+            color: #2d3748;
+        }
+        
+        .pricing {
+            padding: 80px 0;
+            background: #f8f9fa;
+        }
+        
+        .pricing-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-top: 50px;
+        }
+        
+        .pricing-card {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            position: relative;
+            transition: transform 0.3s ease;
+        }
+        
+        .pricing-card:hover {
+            transform: scale(1.05);
+        }
+        
+        .pricing-card.popular {
+            border: 3px solid #dc2626;
+        }
+        
+        .popular-badge {
+            background: #dc2626;
+            color: white;
+            padding: 8px 20px;
+            border-radius: 20px;
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 0.9em;
+            font-weight: bold;
+        }
+        
+        .price {
+            font-size: 2.5em;
+            color: #2d3748;
+            font-weight: bold;
+            margin: 20px 0;
+        }
+        
+        .price-subtitle {
+            color: #718096;
+            margin-bottom: 30px;
+        }
+        
+        .features-list {
+            list-style: none;
+            text-align: left;
+            margin-bottom: 30px;
+        }
+        
+        .features-list li {
+            padding: 8px 0;
+            padding-left: 25px;
+            position: relative;
+        }
+        
+        .features-list li:before {
+            content: "✓";
+            color: #fbbf24;
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+        
+        .testimonials {
+            padding: 80px 0;
+        }
+        
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-top: 50px;
+        }
+        
+        .testimonial {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            border-left: 5px solid #dc2626;
+        }
+        
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 20px;
+            font-size: 1.1em;
+            line-height: 1.6;
+        }
+        
+        .testimonial-author {
+            font-weight: bold;
+            color: #4a5568;
+        }
+        
+        .footer {
+            background: #1f2937;
+            color: white;
+            padding: 60px 0 30px;
+            text-align: center;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-section h4 {
+            font-size: 1.3em;
+            margin-bottom: 20px;
+            color: #fbbf24;
+        }
+        
+        .footer-section ul {
+            list-style: none;
+        }
+        
+        .footer-section ul li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-section ul li a {
+            color: #e2e8f0;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-section ul li a:hover {
+            color: #fbbf24;
+        }
+        
+        .footer-bottom {
+            border-top: 1px solid #374151;
+            padding-top: 20px;
+            color: #9ca3af;
+        }
+        
+        .header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 80px;
+        }
+        
+        .logo {
+            font-size: 2em;
+            font-weight: bold;
+            color: #1f2937;
+            text-decoration: none;
+            background: linear-gradient(135deg, #dc2626 0%, #fbbf24 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+            align-items: center;
+            gap: 40px;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: #1f2937;
+            font-weight: 500;
+            font-size: 1.1em;
+            transition: color 0.3s ease, transform 0.3s ease;
+        }
+        
+        .nav-links a:hover {
+            color: #dc2626;
+            transform: translateY(-2px);
+        }
+        
+        .nav-cta {
+            background: linear-gradient(135deg, #dc2626 0%, #fbbf24 100%);
+            color: white !important;
+            padding: 12px 25px;
+            border-radius: 25px;
+            box-shadow: 0 4px 15px rgba(220, 38, 38, 0.3);
+            transition: all 0.3s ease;
+        }
+        
+        .nav-cta:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(220, 38, 38, 0.4);
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5em;
+            color: #1f2937;
+            cursor: pointer;
+        }
+        
+        .mobile-menu {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+        
+        .mobile-menu.active {
+            display: block;
+        }
+        
+        .mobile-nav-links {
+            list-style: none;
+            padding: 20px 0;
+        }
+        
+        .mobile-nav-links li {
+            text-align: center;
+            padding: 15px 0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        
+        .mobile-nav-links a {
+            text-decoration: none;
+            color: #1f2937;
+            font-size: 1.2em;
+            font-weight: 500;
+        }
+        
+        body {
+            padding-top: 80px;
+        }
+        
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5em;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.2em;
+            }
+            
+            .section-title {
+                font-size: 2.2em;
+            }
+            
+            .container {
+                padding: 0 15px;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .nav-container {
+                padding: 0 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="nav-container">
+            <a href="#" class="logo">ReasFoodHouse</a>
+            
+            <ul class="nav-links">
+                <li><a href="#features">Why Choose Us</a></li>
+                <li><a href="#how-it-works">How It Works</a></li>
+                <li><a href="#pricing">Pricing</a></li>
+                <li><a href="#testimonials">Reviews</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li><a href="#" class="nav-cta">Order Now</a></li>
+            </ul>
+            
+            <button class="mobile-menu-btn" onclick="toggleMobileMenu()">☰</button>
+            
+            <div class="mobile-menu" id="mobileMenu">
+                <ul class="mobile-nav-links">
+                    <li><a href="#features" onclick="toggleMobileMenu()">Why Choose Us</a></li>
+                    <li><a href="#how-it-works" onclick="toggleMobileMenu()">How It Works</a></li>
+                    <li><a href="#pricing" onclick="toggleMobileMenu()">Pricing</a></li>
+                    <li><a href="#testimonials" onclick="toggleMobileMenu()">Reviews</a></li>
+                    <li><a href="#contact" onclick="toggleMobileMenu()">Contact</a></li>
+                    <li><a href="#" class="nav-cta" onclick="toggleMobileMenu()">Order Now</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>ReasFoodHouse</h1>
+            <p class="hero-subtitle">Delicious, Nutritious Meal Prep Delivered to Your Door</p>
+            <p class="hero-stats">Over 2 million meals delivered to satisfied customers across the country</p>
+            <a href="#pricing" class="cta-button">Start Your Journey Today</a>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <div class="container">
+            <h2 class="section-title">Why Choose ReasFoodHouse?</h2>
+            <p class="section-subtitle">We make healthy eating effortless with chef-prepared meals designed for your lifestyle</p>
+            
+            <div class="features-grid">
+                <div class="feature">
+                    <div class="feature-icon">🥗</div>
+                    <h3>Nutritionally Balanced</h3>
+                    <p>Every meal is carefully crafted by nutritionists to provide optimal macro and micronutrient balance for your health goals.</p>
+                </div>
+                
+                <div class="feature">
+                    <div class="feature-icon">👨‍🍳</div>
+                    <h3>Chef-Prepared Daily</h3>
+                    <p>Our professional chefs prepare fresh meals daily using premium ingredients sourced from trusted local suppliers.</p>
+                </div>
+                
+                <div class="feature">
+                    <div class="feature-icon">🚚</div>
+                    <h3>Convenient Delivery</h3>
+                    <p>Meals arrive chilled and ready to heat. Perfect for busy professionals, fitness enthusiasts, and health-conscious families.</p>
+                </div>
+                
+                <div class="feature">
+                    <div class="feature-icon">🌟</div>
+                    <h3>Variety & Flavor</h3>
+                    <p>Rotating weekly menus featuring international cuisines ensure you never get bored with exciting, restaurant-quality flavors.</p>
+                </div>
+                
+                <div class="feature">
+                    <div class="feature-icon">💪</div>
+                    <h3>High Protein Focus</h3>
+                    <p>Each meal contains 35-45g of high-quality protein to support muscle maintenance, recovery, and weight management goals.</p>
+                </div>
+                
+                <div class="feature">
+                    <div class="feature-icon">⏱️</div>
+                    <h3>Ready in Minutes</h3>
+                    <p>Simply heat and enjoy. No shopping, chopping, or cleanup required. More time for what matters most to you.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="how-it-works" id="how-it-works">
+        <div class="container">
+            <h2 class="section-title">How It Works</h2>
+            <p class="section-subtitle">Getting started with ReasFoodHouse is simple and straightforward</p>
+            
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3>Choose Your Plan</h3>
+                    <p>Select the meal plan that matches your goals and dietary preferences. Customize your weekly menu from our rotating selection.</p>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3>We Prep & Cook</h3>
+                    <p>Our culinary team prepares your meals fresh with precise portioning and macro calculations for consistent nutrition.</p>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3>Delivered Fresh</h3>
+                    <p>Receive your meals delivered fresh to your doorstep, properly packaged and temperature-controlled for maximum freshness.</p>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <h3>Heat & Enjoy</h3>
+                    <p>Simply heat your meal for 2-3 minutes and enjoy delicious, nutritious food without any prep work or cleanup.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing -->
+    <section class="pricing" id="pricing">
+        <div class="container">
+            <h2 class="section-title">Choose Your Plan</h2>
+            <p class="section-subtitle">Flexible meal plans designed to fit your lifestyle and budget</p>
+            
+            <div class="pricing-cards">
+                <div class="pricing-card">
+                    <h3>Wellness Plan</h3>
+                    <div class="price">$8.99</div>
+                    <p class="price-subtitle">per meal</p>
+                    <ul class="features-list">
+                        <li>Balanced nutrition</li>
+                        <li>Weight management focus</li>
+                        <li>35g+ protein per meal</li>
+                        <li>Fresh vegetables included</li>
+                        <li>Portion controlled</li>
+                        <li>Skip or pause anytime</li>
+                    </ul>
+                    <a href="#" class="cta-button">Get Started</a>
+                </div>
+                
+                <div class="pricing-card popular">
+                    <div class="popular-badge">Most Popular</div>
+                    <h3>Performance Plan</h3>
+                    <div class="price">$10.99</div>
+                    <p class="price-subtitle">per meal</p>
+                    <ul class="features-list">
+                        <li>High protein content</li>
+                        <li>Muscle building support</li>
+                        <li>45g+ protein per meal</li>
+                        <li>Larger portion sizes</li>
+                        <li>Premium ingredients</li>
+                        <li>Athletic nutrition focus</li>
+                    </ul>
+                    <a href="#" class="cta-button">Get Started</a>
+                </div>
+                
+                <div class="pricing-card">
+                    <h3>Family Plan</h3>
+                    <div class="price">$7.99</div>
+                    <p class="price-subtitle">per meal</p>
+                    <ul class="features-list">
+                        <li>Family-friendly portions</li>
+                        <li>Kid-approved flavors</li>
+                        <li>Bulk pricing savings</li>
+                        <li>Variety pack options</li>
+                        <li>Convenient family meals</li>
+                        <li>Flexible delivery schedule</li>
+                    </ul>
+                    <a href="#" class="cta-button">Get Started</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials" id="testimonials">
+        <div class="container">
+            <h2 class="section-title">What Our Customers Say</h2>
+            
+            <div class="testimonial-grid">
+                <div class="testimonial">
+                    <p class="testimonial-text">"ReasFoodHouse has completely transformed my weekly routine. The meals are delicious and I've never felt more energized. Perfect portions and amazing variety!"</p>
+                    <div class="testimonial-author">- Sarah M., Fitness Enthusiast</div>
+                </div>
+                
+                <div class="testimonial">
+                    <p class="testimonial-text">"As a busy professional, these meal prep services are a lifesaver. High quality ingredients, restaurant-level taste, and so convenient for my hectic schedule."</p>
+                    <div class="testimonial-author">- Michael R., Business Executive</div>
+                </div>
+                
+                <div class="testimonial">
+                    <p class="testimonial-text">"The nutrition information is spot-on and helps me track my macros perfectly. Great for anyone serious about their health and fitness goals."</p>
+                    <div class="testimonial-author">- Jennifer L., Personal Trainer</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer" id="contact">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>ReasFoodHouse</h4>
+                    <p>Providing premium meal prep delivery services to help you achieve your health and fitness goals with convenience and great taste.</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Menu</a></li>
+                        <li><a href="#">Pricing</a></li>
+                        <li><a href="#">FAQ</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="#">Contact Us</a></li>
+                        <li><a href="#">Delivery Info</a></li>
+                        <li><a href="#">Nutrition Guide</a></li>
+                        <li><a href="#">Account Help</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Contact Info</h4>
+                    <ul>
+                        <li>Email: hello@reasfoodhouse.com</li>
+                        <li>Phone: 1-800-REAS-FOOD</li>
+                        <li>Business Hours: Mon-Fri 8AM-6PM</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 ReasFoodHouse. All rights reserved. | Privacy Policy | Terms of Service</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function toggleMobileMenu() {
+            const mobileMenu = document.getElementById('mobileMenu');
+            mobileMenu.classList.toggle('active');
+        }
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Header transparency on scroll
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('.header');
+            if (window.scrollY > 100) {
+                header.style.background = 'rgba(255, 255, 255, 0.98)';
+            } else {
+                header.style.background = 'rgba(255, 255, 255, 0.95)';
+            }
+        });
+    </script>
+</body>
+</html>
